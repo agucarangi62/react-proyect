@@ -1,5 +1,5 @@
 import styles from "./ResultsSearchPage.module.css";
-import ServiceCard from "./ServiceCard.jsx";
+import ServiceCard from "../ServiceCard.jsx";
 import MobileFiltersSearchPage from "./MobileFiltersSearchPage.jsx";
 
 export default function ResultsSearchPage({

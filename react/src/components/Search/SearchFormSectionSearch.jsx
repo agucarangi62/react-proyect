@@ -1,4 +1,4 @@
-import styles from "./SearchFormSection.module.css";
+import styles from "../../components/Home/SearchFormSection.module.css";
 import styles2 from "./SearchFormSectionSearch.module.css";
 
 export default function SearchFormSectionSearch({ onTextFilter, inicialText }) {

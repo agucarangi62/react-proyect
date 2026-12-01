@@ -1,8 +1,8 @@
 import styles from "./Search.module.css";
-import Aside from "../components/Aside.jsx";
-import Pagination from "../components/Pagination.jsx";
-import ResultsSearchPage from "../components/ResultsSearchPage.jsx";
-import SearchFormSectionSearch from "../components/SearchFormSectionSearch.jsx";
+import Aside from "../components/Search/Aside.jsx";
+import Pagination from "../components/Search/Pagination.jsx";
+import ResultsSearchPage from "../components/Search/ResultsSearchPage.jsx";
+import SearchFormSectionSearch from "../components/Search/SearchFormSectionSearch.jsx";
 
 import getServices from "../services/serviceService.js";
 import { useSearchServices } from "../hooks/useSearchServices.js";

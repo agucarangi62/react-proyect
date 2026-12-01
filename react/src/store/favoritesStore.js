@@ -4,6 +4,8 @@ export const useFavoritesStore = create((set, get) => ({
   // Estado
   favorites: [],
 
+  clearFavorites: () => set({ favorites: [] }),
+
   // Acciones
   addFavorite: (serviceId) => {
     set((state) => ({

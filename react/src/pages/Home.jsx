@@ -1,6 +1,6 @@
 import styles from "./Home.module.css";
 import ServiceCard from "../components/ServiceCard.jsx";
-import SearchFormSection from "../components/SearchFormSection.jsx";
+import SearchFormSection from "../components/Home/SearchFormSection.jsx";
 
 import getServices from "../services/serviceService.js";
 
