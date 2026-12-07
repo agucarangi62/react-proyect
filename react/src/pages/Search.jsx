@@ -1,10 +1,10 @@
+
 import styles from "./Search.module.css";
 import Aside from "../components/Search/Aside.jsx";
 import Pagination from "../components/Search/Pagination.jsx";
 import ResultsSearchPage from "../components/Search/ResultsSearchPage.jsx";
 import SearchFormSectionSearch from "../components/Search/SearchFormSectionSearch.jsx";
 
-import getServices from "../services/serviceService.js";
 import { useSearchServices } from "../hooks/useSearchServices.js";
 import { useState } from "react";
 
@@ -19,27 +19,30 @@ export default function SearchPage() {
     setIsMobileFiltersOpen(false);
   };
 
-  const services = getServices();
-
   const {
+    services,
     selectedFilters,
     currentPage,
-    pagedServices,
     totalPages,
-    resultLabel,
     totalResults,
+    resultLabel,
+    loading,
+    error,
     textToFilter,
     handlePageChange,
     handleFilterChange,
     handleTextFilter,
     handleClearFilters,
-  } = useSearchServices(services);
+  } = useSearchServices();
 
-  const title = `Resultados ${totalResults}, Página ${currentPage} - ServiceMarket`;
+  const title = loading
+    ? "Cargando resultados... - ServiceMarket"
+    : `Resultados ${totalResults}, Página ${currentPage} - ServiceMarket`;
 
   return (
     <main className={styles.searchPage}>
       <title>{title}</title>
+
       <div className={styles.searchLayout}>
         <Aside
           selectedFilters={selectedFilters}
@@ -48,20 +51,31 @@ export default function SearchPage() {
           isOpen={isMobileFiltersOpen}
           onClose={handleCloseMobileFilters}
         />
+
         <section className={styles.searchContent}>
           <SearchFormSectionSearch
             onTextFilter={handleTextFilter}
             inicialText={textToFilter}
           />
-          <ResultsSearchPage
-            services={pagedServices}
-            sortBy={selectedFilters.sortBy}
-            onSortChange={(value) => handleFilterChange("sortBy", value)}
-            resultLabel={resultLabel}
-            isMobileFiltersOpen={isMobileFiltersOpen}
-            onToggleFilters={handleToggleMobileFilters}
-          />
-          {totalPages > 1 && (
+
+          {loading ? (
+            <p>Cargando resultados...</p>
+          ) : error ? (
+            <p>{error}</p>
+          ) : (
+            <ResultsSearchPage
+              services={services}
+              sortBy={selectedFilters.sortBy}
+              onSortChange={(value) =>
+                handleFilterChange("sortBy", value)
+              }
+              resultLabel={resultLabel}
+              isMobileFiltersOpen={isMobileFiltersOpen}
+              onToggleFilters={handleToggleMobileFilters}
+            />
+          )}
+
+          {!loading && !error && totalPages > 1 && (
             <Pagination
               currentPage={currentPage}
               totalPages={totalPages}
