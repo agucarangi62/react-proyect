@@ -1,7 +1,9 @@
 import express from "express";
 import cors from "cors";
-import services from "./data.json" with { type: "json" };
+import servicesData from "./data.json" with { type: "json" };
 import { DEFAULTS } from "./config.js";
+
+let services = [...servicesData];
 
 process.loadEnvFile();
 
