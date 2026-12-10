@@ -1,3 +1,4 @@
+// const API_URL = "https://service-market-api.vercel.app"
 const API_URL = "http://localhost:1234";
 
 export default async function getServices({ signal, ...filters } = {}) {

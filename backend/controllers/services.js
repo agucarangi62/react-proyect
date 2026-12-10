@@ -1,9 +1,6 @@
-import servicesData from "../data/data.json" with { type: "json" };
 import { ServiceModel } from "../models/service.js";
-import { randomUUID } from "node:crypto";
 import { DEFAULTS } from "../config.js";
 
-let services = [...servicesData];
 
 export class ServiceController {
   static async getAllServices(req, res) {

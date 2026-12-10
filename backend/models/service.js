@@ -3,6 +3,26 @@ import { randomUUID } from "node:crypto";
 
 let services = structuredClone(servicesData);
 
+const toServiceSummary = (service) => {
+  return {
+    id: service.id,
+    title: service.title,
+    freelancer: service.freelancer,
+    ubicacion: service.ubicacion,
+    description: service.description,
+    image: service.image,
+    avatar: service.avatar,
+    data: {
+      category: service.data.category,
+      price: service.data.price,
+      rating: service.data.rating,
+      ratingCount: service.data.ratingCount,
+      publishedAt: service.data.publishedAt,
+      completedOrders: service.data.completedOrders,
+    },
+  };
+};
+
 export class ServiceModel {
   static async getAll({
     text,
@@ -96,7 +116,9 @@ export class ServiceModel {
     const total = filteredServices.length;
 
     // Paginación
-    const paginatedServices = filteredServices.slice(offset, offset + limit);
+    const paginatedServices = filteredServices
+      .slice(offset, offset + limit)
+      .map(toServiceSummary);
 
     return {
       data: paginatedServices,
@@ -111,8 +133,16 @@ export class ServiceModel {
   }
 
   static async create(serviceData) {
-    const { title, freelancer, ubicacion, description, image, avatar, data } =
-      serviceData;
+    const {
+      title,
+      freelancer,
+      ubicacion,
+      description,
+      image,
+      avatar,
+      data,
+      details,
+    } = serviceData;
 
     const newService = {
       id: randomUUID(),
@@ -123,6 +153,7 @@ export class ServiceModel {
       image,
       avatar,
       data,
+      ...(details !== undefined && { details }),
     };
 
     services.push(newService);
@@ -135,8 +166,16 @@ export class ServiceModel {
 
     if (index === -1) return null;
 
-    const { title, freelancer, ubicacion, description, image, avatar, data } =
-      serviceData;
+    const {
+      title,
+      freelancer,
+      ubicacion,
+      description,
+      image,
+      avatar,
+      data,
+      details,
+    } = serviceData;
 
     const replacedService = {
       id,
@@ -147,6 +186,7 @@ export class ServiceModel {
       image,
       avatar,
       data,
+      ...(details !== undefined && { details }),
     };
 
     services[index] = replacedService;
@@ -159,8 +199,16 @@ export class ServiceModel {
 
     if (!service) return null;
 
-    const { title, freelancer, ubicacion, description, image, avatar, data } =
-      serviceData;
+    const {
+      title,
+      freelancer,
+      ubicacion,
+      description,
+      image,
+      avatar,
+      data,
+      details,
+    } = serviceData;
 
     if (title !== undefined) service.title = title;
     if (freelancer !== undefined) service.freelancer = freelancer;
@@ -169,6 +217,7 @@ export class ServiceModel {
     if (image !== undefined) service.image = image;
     if (avatar !== undefined) service.avatar = avatar;
     if (data !== undefined) service.data = data;
+    if (details !== undefined) service.details = details;
 
     return service;
   }
