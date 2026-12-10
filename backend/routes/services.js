@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { ServiceController } from "../controllers/services.js";
 import { validateService } from "../middlewares/validateService.js";
+import { validateServiceZod } from "../middlewares/validateServiceZod.js";
 import { validatePartialService } from "../middlewares/validatePartialService.js";
 
 export const servicesRouter = Router();
@@ -11,7 +12,7 @@ servicesRouter.get("/", ServiceController.getAllServices);
 servicesRouter.get("/:id", ServiceController.getOneService);
 
 // Crear un recurso
-servicesRouter.post("/", validateService, ServiceController.createService);
+servicesRouter.post("/", validateServiceZod, ServiceController.createService);
 
 // Reemplazar un recurso completo
 servicesRouter.put("/:id", validateService, ServiceController.replaceService);
