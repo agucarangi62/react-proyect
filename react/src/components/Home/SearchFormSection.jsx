@@ -42,7 +42,7 @@ export default function SearchFormSection() {
               </svg>
 
               <input
-                type="text"
+                type="search"
                 name="search"
                 id="index-search-input"
                 placeholder="¿Qué buscas? Ej: Desarrollador web, traductor, etc."

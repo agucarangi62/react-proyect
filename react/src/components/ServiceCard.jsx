@@ -60,6 +60,8 @@ export default function ServiceCard({
             type="button"
             className={`${styles.favBtn} ${isFavorite ? styles.favBtnActive : ""}`}
             onClick={() => toggleFavorite(id)}
+            aria-label={ isFavorite ? "Quitar de favoritos" : "Agregar a favoritos" }
+            aria-pressed={isFavorite}
           >
             {isFavorite ? (
               <IconHeartFilled size={24} />

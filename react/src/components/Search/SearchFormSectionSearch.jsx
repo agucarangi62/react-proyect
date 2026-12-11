@@ -36,7 +36,7 @@ export default function SearchFormSectionSearch({ onTextFilter, inicialText }) {
           </svg>
 
           <input
-            type="text"
+            type="search"
             name=""
             id=""
             placeholder="¿Qué buscas? Ej: Desarrollador web, traductor, etc."

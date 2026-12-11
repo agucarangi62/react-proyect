@@ -102,6 +102,18 @@
   }
 }
 
+.headerActions button.btnPrimary {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+
+.headerActions button.btnPrimary:focus-visible {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 3px;
+}
+
 /* header link */
 .headerLink {
   display: inline-flex;

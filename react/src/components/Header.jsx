@@ -1,6 +1,6 @@
 import styles from "./Header.module.css";
 import { Link } from "./Link.jsx";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import { useAuthStore } from "../store/authStore.js";
 import { useFavoritesStore } from "../store/favoritesStore.js";
 import { IconHeart } from "@tabler/icons-react";
@@ -17,10 +17,17 @@ export default function Header() {
     setIsMenuOpen(false);
   };
 
-  const { isLoggedIn, login, logout } = useAuthStore();
+  const { isLoggedIn, logout } = useAuthStore();
   const { countFavorites } = useFavoritesStore();
 
   const numberOfFavorites = countFavorites();
+
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
 
   return (
     <header
@@ -77,12 +84,16 @@ export default function Header() {
                 Profile
               </NavLink>
 
-              <Link className={styles.btnPrimary} onClick={logout}>
+              <button
+                type="button"
+                className={styles.btnPrimary}
+                onClick={handleLogout}
+              >
                 Cerrar sesión
-              </Link>
+              </button>
             </>
           ) : (
-            <Link href="#" className={styles.btnPrimary} onClick={login}>
+            <Link href="/login" className={styles.btnPrimary}>
               Iniciar sesión
             </Link>
           )}
