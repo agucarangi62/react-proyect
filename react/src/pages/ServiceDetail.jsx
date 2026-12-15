@@ -10,8 +10,12 @@ import ServiceDescription from "../components/service-detail/ServiceDescription.
 import PricingCard from "../components/service-detail/PricingCard.jsx";
 import Reviews from "../components/service-detail/Reviews.jsx";
 import StarRating from "../components/service-detail/StarRating.jsx";
+import ServiceActions from "../components/service-detail/ServiceActions.jsx";
 
-import { getServiceById } from "../services/serviceService.js";
+import {
+  getServiceById,
+  getServiceSummary,
+} from "../services/serviceService.js";
 
 export default function ServiceDetail() {
   const { serviceId } = useParams();
@@ -19,6 +23,30 @@ export default function ServiceDetail() {
   const [service, setService] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const [summary, setSummary] = useState(null);
+  const [isSummarizing, setIsSummarizing] = useState(false);
+  const [summaryError, setSummaryError] = useState(null);
+
+  async function handleSummarize(id) {
+    setIsSummarizing(true);
+    setSummary("");
+    setSummaryError(null);
+
+    try {
+      await getServiceSummary(id, {
+        onChunk: (chunkText) => {
+          setSummary((prev) => prev + chunkText);
+        },
+      });
+    } catch (error) {
+      console.error("Error al generar el resumen:", error);
+
+      setSummaryError("No se pudo generar el resumen. Intentá nuevamente.");
+    } finally {
+      setIsSummarizing(false);
+    }
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -122,7 +150,32 @@ export default function ServiceDetail() {
         </div>
       </header>
 
-      <FreelancerInfo {...freelancer} serviceId={service.id} />
+      <div className={styles.freelancerActions}>
+        <FreelancerInfo {...freelancer} />
+
+        <ServiceActions
+          serviceId={service.id}
+          onSummarize={handleSummarize}
+          isSummarizing={isSummarizing}
+        />
+      </div>
+
+      {summaryError ? (
+        <section className={styles.aiSummary} role="alert">
+          <h3>No se pudo generar el resumen</h3>
+          <p>{summaryError}</p>
+        </section>
+      ) : isSummarizing ? (
+        <section className={styles.aiSummary} aria-live="polite">
+          <h3>✨ Generando resumen con IA</h3>
+          <p>{summary || "Preparando resumen..."}</p>
+        </section>
+      ) : summary ? (
+        <section className={styles.aiSummary}>
+          <h3>✨ Resumen generado con IA</h3>
+          <p>{summary}</p>
+        </section>
+      ) : null}
 
       <div className={styles.layout}>
         <div className={styles.mainContent}>

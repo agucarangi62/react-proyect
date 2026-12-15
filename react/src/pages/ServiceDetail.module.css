@@ -41,6 +41,14 @@
   font-size: 1rem;
 }
 
+.freelancerActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
 
 /* Responsive */
 @media (max-width: 992px) {

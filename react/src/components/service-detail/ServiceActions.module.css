@@ -1,0 +1,92 @@
+/* Actions */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  background: var(--background);
+  color: var(--primary);
+
+  transition: background-color 0.2s;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  background-color: var(--background-terciary);
+}
+
+/* Share & Favorites */
+.shareBtn,
+.favBtn {
+  width: 44px;
+  height: 40px;
+}
+
+.shareBtn {
+  transition: color 0.2s ease;
+}
+
+.shareBtn:hover {
+  color: var(--primary-hover);
+}
+
+.favBtn {
+  transition: color 0.2s ease;
+}
+
+.actions .favBtn {
+  color: var(--primary);
+}
+
+.actions .favBtn:hover,
+.actions .favBtn.favBtnActive {
+  color: #ef4444;
+}
+
+.favBtn svg {
+  display: block;
+}
+
+/* AI */
+.aiBtn {
+  gap: 0.5rem;
+  padding: 0 0.875rem;
+
+  min-height: 40px;
+
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.aiBtn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .actions {
+    gap: 0.5rem;
+  }
+
+  .shareBtn,
+  .favBtn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .aiBtn {
+    min-height: 38px;
+    padding: 0 0.625rem;
+  }
+}
