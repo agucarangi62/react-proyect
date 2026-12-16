@@ -24,7 +24,7 @@ app.get("/", (_req, res) => {
 });
 
 app.use("/services", servicesRouter);
-app.use('ai', aiRouter);
+app.use('/ai', aiRouter);
 
 // Iniciar el servidor únicamente en local.
 if (!isVercel && process.env.NODE_ENV !== "test") {

@@ -160,19 +160,39 @@ export default function ServiceDetail() {
         />
       </div>
 
+      
       {summaryError ? (
-        <section className={styles.aiSummary} role="alert">
-          <h3>No se pudo generar el resumen</h3>
+        <section
+          className={`${styles.aiSummary} ${styles.aiSummaryError}`}
+          role="alert"
+        >
+          <div className={styles.aiSummaryHeader}>
+            <span aria-hidden="true">⚠️</span>
+            <h3>No se pudo generar el resumen</h3>
+          </div>
+
           <p>{summaryError}</p>
         </section>
       ) : isSummarizing ? (
-        <section className={styles.aiSummary} aria-live="polite">
-          <h3>✨ Generando resumen con IA</h3>
+        <section
+          className={`${styles.aiSummary} ${styles.aiSummaryLoading}`}
+          aria-live="polite"
+        >
+          <div className={styles.aiSummaryHeader}>
+            <span aria-hidden="true">✨</span>
+            <h3>Generando resumen con IA</h3>
+            <span className={styles.aiSpinner} aria-hidden="true" />
+          </div>
+
           <p>{summary || "Preparando resumen..."}</p>
         </section>
       ) : summary ? (
         <section className={styles.aiSummary}>
-          <h3>✨ Resumen generado con IA</h3>
+          <div className={styles.aiSummaryHeader}>
+            <span aria-hidden="true">✨</span>
+            <h3>Resumen generado con IA</h3>
+          </div>
+
           <p>{summary}</p>
         </section>
       ) : null}
